@@ -3,11 +3,11 @@
 	"name": "3AX UX",
 	"display_name": "3AX UX",
 	"author": ["CTEH (aka 3AXAPOCAH)"],
-	"description": "Adds visual UX like virtual cursors, card cascades and fading gradients",
+	"description": "Adds visual UX like virtual cursors, card cascades and fading gradients for a selection of jokers",
 	"prefix": "3axux",
 	"main_file": "main.lua",
 	"priority": 0,
-	"version": "1.0.0",
+	"version": "1.0.2",
     "icon_path": "icon.png",
 	"dependencies": [
 		"Steamodded"

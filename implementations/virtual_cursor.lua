@@ -127,11 +127,18 @@ function love.update(dt)
     end
 end
 
+local PREVIOUSLY_NO_CURSOR = false
+
 local prev_draw = love.draw
 function love.draw()
     prev_draw()
 
     if SMODS.Mods['3axux'].config.custom_cursor then
+        if PREVIOUSLY_NO_CURSOR then
+            PREVIOUSLY_NO_CURSOR = false
+            setCursorPosition(love.mouse.getPosition())
+        end
+
         if CURSOR.held == true and SMODS.Mods['3axux'].config.is_m1_held then
             love.graphics.draw(
                 CURSOR.image_held,
@@ -145,6 +152,8 @@ function love.draw()
                 CURSOR.y - CURSOR.oy
             )
         end
+    elseif not PREVIOUSLY_NO_CURSOR then -- if not a custom cursor and the boolean hasn't changed
+        PREVIOUSLY_NO_CURSOR = true
     end
 end
 
